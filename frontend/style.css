@@ -20,7 +20,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
   overflow-x: hidden;
-  /* Prevent horizontal scroll from animation */
 }
 
 /* ───── Topbar ───── */
@@ -31,7 +30,7 @@ body {
   width: 100%;
   background: var(--glass);
   border-bottom: 1px solid var(--card-border);
-  padding: 14px 24px;
+  padding: 16px 24px; 
   z-index: 1000;
 }
 
@@ -46,7 +45,7 @@ body {
 .logo-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px; 
   font-weight: 800;
   font-size: 1.25em;
   letter-spacing: 1px;
@@ -59,7 +58,7 @@ body {
 
 .navlinks {
   display: flex;
-  gap: 10px;
+  gap: 8px; 
   align-items: center;
 }
 
@@ -87,7 +86,6 @@ body {
 
 .menu-toggle {
   display: none;
-  /* Hide on desktop */
   background: none;
   border: none;
   color: white;
@@ -98,23 +96,36 @@ body {
 /* ───── Full-screen Hero Section ───── */
 .hero-section {
   display: flex;
-  justify-content: center;
+  flex-direction: row;
+  justify-content: left;
   align-items: center;
-  padding-top: 64px;
   min-height: 100vh;
-  gap: 40px;
-  padding: 0 24px;
+  padding: 80px;
   background: linear-gradient(90deg, #171a3a, #241e59);
   color: white;
   position: relative;
   overflow: hidden;
+  box-sizing: border-box;
+  flex-wrap: wrap;
 }
 
 .hero-content {
   flex: 1;
   max-width: 600px;
   z-index: 10;
-  /* Ensure text is above animated elements */
+  text-align: left;
+  margin-bottom: 0;
+  min-width: 280px;
+  margin-top: -150px;
+} 
+
+/* The gradiesnt for the "AI-powered insights" */
+.hero-content h1 span {
+  background: linear-gradient(90deg, #a9b5ff, var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text; 
+  -webkit-text-fill-color: transparent;
+  color: transparent; 
 }
 
 .hero-content h1 {
@@ -131,20 +142,47 @@ body {
   font-size: 1.2em;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.8);
-  margin-bottom: 30px;
+  margin-bottom: 0; 
   transform: translateY(0);
   opacity: 1;
   animation: fadeIn 1s ease-out 0.3s forwards;
 }
 
+/* Added the style to the Get Started button */
+.get-started-btn {
+  display: inline-block;
+  background: var(--accent);
+  box-shadow: 0 4px 14px rgba(76, 111, 255, 0.25);
+  color: white;
+  padding: 16px 32px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1.1em;
+  margin-top: 24px; 
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.get-started-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(76, 111, 255, 0.35);
+}
+
+
 .hero-image {
   flex: 1;
+  max-width: 400px;
+  min-width: 220px;
+  margin: 0 0 0 32px;
   text-align: right;
-  max-width: 500px;
   position: relative;
   z-index: 10;
   transform: translateY(0);
   animation: float 4s ease-in-out infinite, fadeIn 1s ease-out 0.6s forwards;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: -150px;
 }
 
 @keyframes fadeIn {
@@ -177,34 +215,51 @@ body {
 .features-section {
   display: flex;
   justify-content: center;
-  gap: 20px;
-  margin: 60px auto;
+  gap: 30px; 
+  margin: 0 auto 0 auto;
   flex-wrap: wrap;
-  max-width: var(--max-w);
+  width: 98%;
+  position: absolute;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%);
 }
 
 .feature-card {
   background: var(--card);
   border-radius: var(--radius);
-  padding: 30px;
+  padding: 24px; 
   text-align: center;
-  width: 300px;
+  flex: 1 1 250px;
+  min-width: 180px;
+  box-sizing: border-box;
+  display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+  margin-top: 50px;
+	align-items: center;
+  display: flex;
+  flex-direction: column;
 }
 
 .feature-icon {
   font-size: 2.5em;
   color: var(--accent);
-  margin-bottom: 15px;
+  margin-bottom: 16px; 
 }
 
 .feature-card h3 {
   font-size: 1.2em;
-  margin: 0 0 10px 0;
+  margin: 0 0 8px 0; 
 }
 
 .feature-card p {
   color: var(--muted);
   font-size: 0.9em;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  background: rgba(40, 48, 90, 0.98);
 }
 
 /* ───── Main App Content ───── */
@@ -218,7 +273,6 @@ body {
   padding-bottom: 60px;
 }
 
-/* Other analysis section styles as provided by you... */
 .left-col,
 .right-col {
   display: flex;
@@ -243,6 +297,94 @@ body {
 .upload-section {
   display: flex;
   flex-direction: column;
+  gap: 20px;
+}
+
+.upload-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+.upload-section .input-label {
+  margin-bottom: 8px;
+  font-size: 1em;
+  font-weight: 600;
+  color: var(--text);
+}
+
+#resume-file {
+  margin-bottom: 18px;
+  padding: 10px 12px;
+  font-size: 1em;
+  border-radius: 8px;
+  border: 1px solid var(--card-border);
+  background: #191e3e;
+  color: var(--text);
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+}
+
+#jd-text {
+  margin-bottom: 18px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--card-border);
+  background: #191e3e;
+  color: var(--text);
+  font-size: 1em;
+  resize: vertical;
+  min-height: 120px;
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+}
+
+.cta-button {
+  margin-top: 8px;
+  width: fit-content;
+  align-self: flex-start;
+  padding-left: 28px;
+  padding-right: 28px;
+}
+
+.upload-section .input-label {
+  margin-bottom: 6px;
+  font-size: 1em;
+}
+
+#resume-file {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  font-size: 1em;
+  border-radius: 8px;
+  border: 1px solid var(--card-border);
+  background: #191e3e;
+  color: var(--text);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#jd-text {
+  margin-bottom: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--card-border);
+  background: #191e3e;
+  color: var(--text);
+  font-size: 1em;
+  resize: vertical;
+  min-height: 120px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.cta-button {
+  margin-top: 8px;
+  width: fit-content;
+  align-self: flex-start;
 }
 
 .input-label {
@@ -370,18 +512,48 @@ body {
 @media (max-width: 900px) {
   .navlinks {
     display: none;
-    /* Hide navigation links on mobile */
   }
 
   .menu-toggle {
     display: block;
-    /* Show hamburger icon on mobile */
   }
 
   .hero-section {
     flex-direction: column;
     text-align: center;
-    padding: 60px 24px;
+    padding: 60px 8px 16px 8px;
+    min-height: 100vh;
+    position: static;
+  }
+
+  .hero-content {
+    margin-bottom: 32px;  
+    text-align: center;
+  }
+
+  .hero-image {
+    max-width: 90vw;
+    margin-bottom: 32px; 
+    margin-left: 0;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .features-section {
+    gap: 16px; 
+    max-width: 100vw;
+    padding: 0 2vw;
+    position: static;
+    left: unset;
+    bottom: unset;
+    transform: none;
+    margin-top: 0;
+  }
+
+  .feature-card {
+    width: 100%;
+    min-width: 0;
+    padding: 16px; 
   }
 
   .app-content-wrapper {
