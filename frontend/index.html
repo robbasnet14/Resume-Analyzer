@@ -3,108 +3,129 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Resume Analyzer</title>
+  <title>Resume Analyzer Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-inner">
-      <div class="logo-brand">
-        <i class="fas fa-bolt logo-icon"></i>
-        <span>RESUME ANALYZER</span>
-      </div>
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">Resume Analyzer Pro</a>
       <nav class="navlinks">
-        <a href="#" class="nav-btn active">Home</a>
-        <a href="#analysis-section" class="nav-btn">ResumeCheck</a>
-        <a href="#" class="nav-btn">ChatAI</a>
-        <button class="menu-toggle" aria-label="Toggle navigation menu">
-          <i class="fas fa-bars"></i>
-        </button>
+        <a href="#analyzer">Analyzer</a>
+        <a href="#results">Results</a>
+        <a href="#trainer">Teach Model</a>
       </nav>
     </div>
   </header>
 
-  <section class="hero-section">
-    <div class="hero-content">
-      <h1>Analyze Your Resume with <br>AI-Powered Insights</h1>
-      <p>Optimize your resume, get ATS-ready, and land your dream job faster.</p>
-      <a href="#analysis-section" class="get-started-btn">Get Started</a>
-    </div>
-    <div class="hero-image">
-      <img src="https://i.ibb.co/L9H21H5/hero-image.png" alt="Resume analysis illustration">
-    </div>
-  </section>
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">AI Resume Intelligence</p>
+          <h1>Improve your resume with practical, role-specific feedback.</h1>
+          <p class="subcopy">
+            Upload your resume, paste any job description, and get an explainable match score,
+            missing skills, keyword alignment, and a concrete improvement plan.
+          </p>
+          <a href="#analyzer" class="btn btn-primary">Start Analysis</a>
+        </div>
+        <div class="hero-card">
+          <p class="hero-card-title">What you get</p>
+          <ul>
+            <li>Skill coverage and keyword match</li>
+            <li>Actionable, ATS-focused suggestions</li>
+            <li>Model calibration from your feedback</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-  <section class="features-section">
-    <div class="feature-card">
-      <div class="feature-icon"><i class="fas fa-rocket"></i></div>
-      <h3>ATS Optimization</h3>
-      <p>Get suggestions to optimize your resume for ATS systems.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon"><i class="fas fa-key"></i></div>
-      <h3>Keyword Match Analysis</h3>
-      <p>See which keywords your resume is missing.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon"><i class="fas fa-clipboard-list"></i></div>
-      <h3>Tailored Feedback</h3>
-      <p>Receive actionable insights for job applications.</p>
-    </div>
-  </section>
+    <section id="analyzer" class="container grid-two">
+      <article class="panel">
+        <h2>Analyze Resume</h2>
+        <p class="muted">Upload resume + paste job description.</p>
 
-  <div class="app-content-wrapper" id="analysis-section">
-    <section class="left-col">
-      <div class="upload-section card">
-        <h3 class="card-title">Upload your resume & paste Job Description</h3>
-        <form id="analyze-form">
-          <label for="resume-file" class="input-label">Resume:</label>
+        <form id="analyze-form" class="stack">
+          <label for="resume-file">Resume File</label>
           <input type="file" id="resume-file" accept=".pdf,.doc,.docx,.txt" required />
-          <label for="jd-text" class="input-label">Job Description:</label>
-          <textarea id="jd-text" rows="8" placeholder="Paste JD here..." required></textarea>
-          <button type="submit" class="cta-button">Upload & Analyze</button>
+
+          <label for="jd-text">Job Description</label>
+          <textarea id="jd-text" rows="10" placeholder="Paste the full job description here..." required></textarea>
+
+          <button type="submit" class="btn btn-primary">Analyze Resume</button>
+          <p id="status-message" class="status idle">Ready for analysis.</p>
         </form>
-      </div>
-      <div class="feedback-col">
-        <div class="score-card card">
-          <h3 class="card-title">Match Score</h3>
-          <div class="progress-bar-container">
-            <div class="progress-labels">
-              <span class="progress-label">Don't Apply</span>
-              <span class="progress-label">Apply</span>
-            </div>
-            <div class="progress-bar">
-              <div id="score-bar-fill"></div>
-            </div>
+      </article>
+
+      <article id="results" class="panel">
+        <h2>Analysis Result</h2>
+        <div class="score-wrap">
+          <div id="score-ring" class="score-ring" aria-label="Score ring">
+            <strong id="score-text">0%</strong>
           </div>
-          <p class="score-tip muted">The score reflects the match between your resume and the job description.</p>
+          <div>
+            <p id="score-band" class="score-band">No result yet</p>
+            <p id="summary-text" class="muted">Run an analysis to see your match summary.</p>
+          </div>
         </div>
-        <div class="suggestions-section card" id="suggestions-section">
-          <h3 class="card-title">Suggestions</h3>
-          <div id="suggestions-list" class="suggestions-list"></div>
+
+        <div class="progress-bar" aria-hidden="true">
+          <div id="score-bar-fill"></div>
         </div>
-      </div>
+
+        <div class="chip-columns">
+          <div>
+            <h3>Matched Skills</h3>
+            <div id="matched-skills" class="chips"></div>
+          </div>
+          <div>
+            <h3>Missing Skills</h3>
+            <div id="missing-skills" class="chips"></div>
+          </div>
+        </div>
+
+        <h3>Suggestions</h3>
+        <ul id="suggestions-list" class="suggestions"></ul>
+
+        <h3>Improvement Plan</h3>
+        <ul id="plan-list" class="suggestions"></ul>
+      </article>
     </section>
 
-    <section class="right-col">
-      <div class="resume-card card">
-        <div class="card-header">
-          <h3 class="card-title">Resume Preview</h3>
-        </div>
-        <div class="card-body resume-body" id="resume-body">
-          <p>Upload a resume to see details here...</p>
-        </div>
-      </div>
-      <div class="jd-card card">
-        <div class="card-header">
-          <h3 class="card-title">Job Description Preview</h3>
-        </div>
-        <div class="card-body" id="jd-preview">
-          <p>Paste a JD to see preview here...</p>
-        </div>
-      </div>
+    <section class="container grid-two preview-section">
+      <article class="panel">
+        <h2>Resume Preview</h2>
+        <pre id="resume-preview" class="preview">Your parsed resume excerpt appears here...</pre>
+      </article>
+
+      <article class="panel">
+        <h2>Job Description Preview</h2>
+        <pre id="jd-preview" class="preview">Your pasted JD appears here...</pre>
+      </article>
     </section>
-  </div>
+
+    <section id="trainer" class="container">
+      <article class="panel train-panel">
+        <h2>Teach The Model</h2>
+        <p class="muted">
+          If the predicted score is off, set your expected score and save a labeled example.
+          The backend re-calibrates the scoring model from accumulated examples.
+        </p>
+        <div class="train-controls">
+          <label for="target-score">Expected Score: <span id="target-score-value">75</span></label>
+          <input id="target-score" type="range" min="0" max="100" value="75" />
+          <button id="train-button" class="btn btn-secondary" type="button">Save Training Example</button>
+          <p id="train-status" class="status idle">No training sample saved yet.</p>
+          <p id="trained-count" class="muted">Trained samples: 0</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
 </body>
 </html>
