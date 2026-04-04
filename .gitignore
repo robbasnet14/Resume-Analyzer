@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Python cache/build
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Local model artifacts
+backend/app/model_artifacts/
+
+# Virtual environments
+.venv/
+venv/

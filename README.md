@@ -1,15 +1,14 @@
+# AI-Powered Resume Analyzer
 
-# AI-Powered Resume Analyzer — Starter Kit
+This app now includes a stronger full-stack flow:
+- Modernized UI/UX with score storytelling and better previews
+- Improved NLP scoring (skills, keyword coverage, readability, experience signals)
+- Explainable output (`summary`, `improvement_plan`, detailed suggestions)
+- Lightweight model calibration from user-labeled training examples
+- Export/import of trained artifacts
+- Evaluation script to compare default vs trained score quality
 
-This is a minimal end-to-end starter that:
-- Parses a resume (PDF/DOCX/TXT)
-- Takes a pasted job description
-- Computes TF‑IDF cosine similarity
-- Detects matched/missing skills
-- Returns suggestions and keywords
-- Provides a tiny static frontend
-
-## Run the API
+## Run Backend (FastAPI)
 ```bash
 cd backend
 python -m venv .venv
@@ -17,26 +16,71 @@ source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
-Open docs: http://127.0.0.1:8000/docs
 
-## Run the Frontend
-Serve the static files in `frontend/` with any dev server. Examples:
+API docs: `http://127.0.0.1:8000/docs`
+
+## Run Frontend
 ```bash
-# Python 3
 cd frontend
 python -m http.server 5500
-# then open http://127.0.0.1:5500
+```
+Open: `http://127.0.0.1:5500`
+
+## Main Endpoints
+- `POST /analyze` (multipart form: `resume`, `jd_text`)
+- `POST /train-example` (json: `resume_text`, `jd_text`, `target_score`)
+- `GET /training/export` (export bundle)
+- `POST /training/import` (import bundle with `mode=append|replace`)
+- `GET /health`
+
+## How “Training” Works
+The model is not a large neural network; it is a lightweight score calibration model.
+
+1. Analyze resume/JD to generate features.
+2. Submit your expected score in the UI (“Teach The Model”).
+3. Backend stores the labeled sample and retrains a regularized linear model.
+4. Future scoring uses updated weights from saved artifacts.
+
+Artifacts are saved in:
+- `backend/app/model_artifacts/training_examples.jsonl`
+- `backend/app/model_artifacts/score_model.json`
+
+## Evaluate Model Quality
+Run from repo root:
+```bash
+python backend/scripts/evaluate_model.py
+```
+Optional flags:
+```bash
+python backend/scripts/evaluate_model.py --data backend/app/model_artifacts/training_examples.jsonl --threshold 8
+```
+The script reports MAE, RMSE, and within-threshold accuracy for default vs trained models.
+
+## Export / Import Training Data
+Direct file workflow:
+```bash
+python backend/scripts/training_bundle.py export --out /tmp/resume-model-bundle.json
+python backend/scripts/training_bundle.py import --in /tmp/resume-model-bundle.json --mode append
 ```
 
-You can also open `frontend/index.html` directly, but CORS may block requests.
-If needed, set `window.API_BASE` in the browser console:
+API workflow:
+```bash
+curl -sS http://127.0.0.1:8000/training/export > /tmp/resume-export.json
+curl -sS -X POST http://127.0.0.1:8000/training/import \
+  -H 'Content-Type: application/json' \
+  -d @payload.json
+```
+Where `payload.json` is:
+```json
+{
+  "bundle": { "version": 1, "examples": [] },
+  "mode": "append"
+}
+```
+
+## Notes
+- If you open `index.html` directly, browser CORS behavior may block API calls.
+- You can override backend base URL in browser console:
 ```js
-window.API_BASE = "http://127.0.0.1:8000"
+window.API_BASE = "http://127.0.0.1:8000";
 ```
-
-## Next Steps
-- Add advanced NLP (e.g., spaCy entity recognition, phrase matching).
-- Expand the skills list or load from a YAML/CSV per role.
-- Add account/auth and store analyses (Postgres + SQLAlchemy / Prisma).
-- Add file cache (S3/GCS) and deploy the API with Docker.
-- Swap the static frontend for React/Vue or keep it simple.
